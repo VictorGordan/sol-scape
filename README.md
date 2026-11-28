@@ -2,11 +2,12 @@
 
 A lightweight tray application that brings part of the Solar system to your desktop wallpaper straight from the satellites around Earth.
 
-- lives in the tray, out of sight
-- starts together with Windows
-- only connects while fetching a new image, then disconnects
-- no telemetry, no accounts
+- lives in the tray so it's out of sight
+- can start automatically on boot-up
+- only connects to the internet when it needs to download a new image or update
+- NO annoying Windows notifications, no telemetry, no accounts
 - a dozen or so MB of RAM, and no CPU between updates (a similar setup in Wallpaper Engine would consume hundreds of MB of RAM and 1-5% CPU usage)
+- it's just a **cute** little app that's Greek themed (つ▀¯▀ )つ
 
 ## Sources
 
@@ -25,41 +26,19 @@ European afternoon and evening, while Meteosat-12's GeoColour shows city lights 
 
 ## Using it
 
-The icon in the tray, next to the clock, is a black sun on the theme's colour (grey while updates are paused).
+The app lives hidden at the right of your taskbar in the tray. If the app is running, then the icon will be colorful, otherwise it will be greyed out.
+
+<img width="179" height="80" alt="image" src="https://github.com/user-attachments/assets/288a8073-28c0-46bc-a83d-33fad32e543a" />
+
 
 - **Left click** opens the settings.
+
+<img width="627" height="601" alt="image" src="https://github.com/user-attachments/assets/e35e11e3-a491-4380-b288-1936fb27214c" />
+
+
 - **Right click** shows the status, *Update now*, *Pause* and *Quit*.
 
-### Screens
-
-All your screens are drawn in their real arrangement, each previewing its settings. Click one, then choose:
-
-- **View**: Himawari, EUMETSAT Earth View, the Sun, the Moon, or *Off* (SolScape leaves that screen alone and puts
-  back the wallpaper it had before).
-- **Framing**:
-  - *Whole Earth* (or *Sun*, *Moon*): the full disk with a little space around it
-  - *Fill*: the disk as wide as the screen (the poles run off the top and bottom)
-  - *Horizon*: a huge Earth whose edge arcs across the lower part of the screen
-  - *Custom*: your own **size** (the Earth's diameter, in % of the screen's height) and position (**across** in % of
-    the screen's width, **down** in % of its height). Editing a number turns a preset into Custom.
-- **Caption**: the satellite and the image's time, small, in a corner.
-
-Changes are previewed straight away and take effect when you press **Apply**. *Use on all screens* copies one
-screen's choices to the others; each is still rendered at its own resolution.
-
-### Screen Updates
-
-SolScape checks for a newer image every 10 minutes (adjustable). It waits while the PC is locked, the displays are off,
-updates are paused, a game or other fullscreen app is running, or battery saver is on (the last two can be allowed).
-
-**Lossless downloads from EUMETSAT** (off by default) fetches PNG instead of JPEG. On a 4K screen each new image
-is then about 7 MB (Whole Earth) to 18 MB (Fill) instead of 0.6 to 1.3 MB: with a new image every 10 minutes, roughly
-1 to 2.6 GB a day per screen instead of 80 to 190 MB. Smaller screens use proportionally less. Himawari is always
-lossless (PNG tiles).
-
-**Keep wallpapers at full quality** (on by default): Windows re-encodes every wallpaper as a JPEG at quality 85,
-which shows as banding in the dark of space. SolScape raises that to 100 for your account
-(`HKCU\Control Panel\Desktop\JPEGImportQuality`). Turning the option off puts Windows' default back.
+<img width="261" height="168" alt="image" src="https://github.com/user-attachments/assets/3d987cdd-e018-4d3b-8947-3517827ddad3" />
 
 ## Network and privacy
 
