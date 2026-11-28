@@ -423,12 +423,15 @@ namespace SolScape.UI
 
         public bool IsOpen => _open;
 
-        /// <summary>The items changed while the list is open: open it again so it fits them.</summary>
+        /// <summary>
+        /// The items changed while the list is open: open it again so it fits them. Not a new opening:
+        /// <see cref="Opening"/> isn't raised (it may be what changed the items, which would loop).
+        /// </summary>
         public void Reopen()
         {
             if (!_open) return;
             _popup?.Close();
-            Open();
+            Open(raiseOpening: false);
         }
 
         public DropDown(Ui ui)
@@ -488,9 +491,9 @@ namespace SolScape.UI
             e.Handled = true;
         }
 
-        private void Open()
+        private void Open(bool raiseOpening = true)
         {
-            Opening?.Invoke(this, EventArgs.Empty);
+            if (raiseOpening) Opening?.Invoke(this, EventArgs.Empty);
             if (Items.Count == 0 || IsDisposed) return;
             _popup?.Dispose();
             var list = new ItemList(this) { Size = new Size(Width, Items.Count * ItemHeight + 2 * ListPad) };

@@ -823,6 +823,7 @@ namespace SolScape.UI
                 _versionList.Items.Add($"Version {u.Current}");
                 if (!u.CanGoBack) _versionList.Items.Add("Can't go back in this build");
                 else if (u.Listing) _versionList.Items.Add("Looking for older versions…");
+                else if (u.ListFailed && u.OlderVersions == null) _versionList.Items.Add("Couldn't get the list of versions");
                 else if (u.OlderVersions?.Count == 0) _versionList.Items.Add("No older versions");
                 else if (u.OlderVersions != null)
                     foreach (var v in u.OlderVersions) _versionList.Items.Add($"Go back to {v}");
