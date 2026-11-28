@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- .NET Framework 4.8 ships with Windows 10/11: nothing extra to install, tiny exe, low RAM. -->
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>SolScape</AssemblyName>
+    <RootNamespace>SolScape</RootNamespace>
+    <ApplicationIcon>..\..\assets\icon\solscape.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>SolScape</Product>
+    <Description>Live satellite views of Earth as your wallpaper.</Description>
+    <Copyright>Copyright (C) 2026 Victor Gordan</Copyright>
+    <DebugType>embedded</DebugType>
+    <!-- The embedded debug info names source files relative to the repo, not by the build machine's folders. -->
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\'))=/_/</PathMap>
+    <!-- No SourceLink: it would also record the build folder (and the commit) in the exe. -->
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <GenerateResourceUsePreserializedResources>false</GenerateResourceUsePreserializedResources>
+    <!-- GitHub "owner/repo" whose releases the in-app updater reads ("OWNER/sol-scape" disables updates). -->
+    <UpdateRepo>VictorGordan/sol-scape</UpdateRepo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="UpdateRepo" Value="$(UpdateRepo)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SolScape.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The sun drawing (black on transparent), tinted per theme for the tray, window and taskbar icons. -->
+    <EmbeddedResource Include="..\..\assets\icon\sun.png" LogicalName="SolScape.sun.png" />
+  </ItemGroup>
+
+</Project>
